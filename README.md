@@ -28,6 +28,22 @@ generate these tables using helper functions in inv_utils, and then preview the 
 
 db, inventory_tbl, transactions_tbl = inv_utils.seed_db()
 
+SCHEMAS
+
+Inventory Table (inventory_tbl)
+item_id (string): Unique product identifier (e.g., SG001).
+name (string): Style of sunglasses (e.g., Aviator, Round).
+description (string): Text description of the product.
+quantity_in_stock (int): Current stock available.
+price (float): Price in USD.
+Transactions Table (transactions_tbl)
+transaction_id (string): Unique identifier (e.g., TXN001).
+customer_name (string): Name of the customer, or OPENING_BALANCE for initial entry.
+transaction_summary (string): Short description of the transaction.
+transaction_amount (float): Amount of money for this transaction.
+balance_after_transaction (float): Running balance after applying the transaction.
+timestamp (string): ISO-8601 formatted date/time of the transaction.
+
 Now, you can inspect the records in each table by printing them as formatted JSON:
 
 utils.print_html(json.dumps(inventory_tbl.all(), indent=2), title="Inventory Table")

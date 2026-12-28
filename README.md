@@ -44,6 +44,9 @@ transaction_amount (float): Amount of money for this transaction.
 balance_after_transaction (float): Running balance after applying the transaction.
 timestamp (string): ISO-8601 formatted date/time of the transaction.
 
+THE PLAN
+Once the schema is clear, you’ll build the prompt that instructs the model to plan by writing code and then execute that code. As Andrew emphasized, the code is the plan: the model explains each step in comments, then carries it out. Your prompt below also makes the model self-decide whether the request is read-only or a state change, and it enforces safe execution (no I/O, no network, TinyDB Query only, consistent mutations).
+
 Now, you can inspect the records in each table by printing them as formatted JSON:
 
 utils.print_html(json.dumps(inventory_tbl.all(), indent=2), title="Inventory Table")

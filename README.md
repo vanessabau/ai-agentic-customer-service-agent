@@ -28,7 +28,7 @@ generate these tables using helper functions in inv_utils, and then preview the 
 
 db, inventory_tbl, transactions_tbl = inv_utils.seed_db()
 
-SCHEMAS
+## SCHEMAS
 
 Inventory Table (inventory_tbl)
 item_id (string): Unique product identifier (e.g., SG001).
@@ -44,8 +44,20 @@ transaction_amount (float): Amount of money for this transaction.
 balance_after_transaction (float): Running balance after applying the transaction.
 timestamp (string): ISO-8601 formatted date/time of the transaction.
 
-THE PLAN
+## THE PLAN
+
 Once the schema is clear, you’ll build the prompt that instructs the model to plan by writing code and then execute that code. As Andrew emphasized, the code is the plan: the model explains each step in comments, then carries it out. Your prompt below also makes the model self-decide whether the request is read-only or a state change, and it enforces safe execution (no I/O, no network, TinyDB Query only, consistent mutations).
+
+## Generate code that is the plan.
+
+Instead of asking the model to output a plan in JSON and running it step-by-step with many tiny tools, let’s have it write Python that encodes the whole plan (e.g., “filter this, then compute that, then update this row”). The function generate_llm_code:
+
+Builds a live schema from inventory_tbl and transactions_tbl so the model sees real fields, types, and examples.
+Formats the prompt with that schema plus the user’s question.
+Calls the model to produce a plan-with-code response — typically an <execute_python>...</execute_python> block whose body contains the step-by-step logic.
+Returns the full response (including the plan and the code).
+We don’t execute anything in this step.
+Why this pattern? Let’s leverage Python/TinyDB as a rich toolbox the model already “knows,” so it can compose multi-step solutions directly in code instead of relying on a growing set of bespoke tools. We’ll extract and run the code in a later step.
 
 Now, you can inspect the records in each table by printing them as formatted JSON:
 

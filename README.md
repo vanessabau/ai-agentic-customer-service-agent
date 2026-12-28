@@ -15,3 +15,11 @@ In the inv_utils module, we have functions like:
 - seed_db() – loads both inventory and transactions into a JSON-backed store.
 - build_schema_block() – generates a schema description used in the prompt.
 - Helpers like get_current_balance() and next_transaction_id() – let the LLM handle consistent updates across inventory and transactions.
+
+create two small tables for the sunglasses store simulation, using TinyDB — a lightweight document-oriented database written in pure Python.
+TinyDB stores data as JSON documents and is well-suited for small applications or prototypes, since it requires no server setup and allows you to query and update data easily.
+
+The two tables are:
+
+inventory_tbl: contains product details such as name, item ID, description, quantity in stock, and price.
+transactions_tbl: starts with an opening balance and will later track purchases, returns, and adjustments.

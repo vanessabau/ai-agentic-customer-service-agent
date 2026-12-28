@@ -12,3 +12,6 @@ import inv_utils
 load_dotenv()
 client = OpenAI()
 
+# Generate tables using helper functions in inv_utils, then preview first few rows
+db, inventory_tbl, transactions_tbl = inv_utils.seed_db()
+

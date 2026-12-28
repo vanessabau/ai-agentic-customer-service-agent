@@ -23,3 +23,12 @@ The two tables are:
 
 inventory_tbl: contains product details such as name, item ID, description, quantity in stock, and price.
 transactions_tbl: starts with an opening balance and will later track purchases, returns, and adjustments.
+
+generate these tables using helper functions in inv_utils, and then preview the first few rows below.
+
+db, inventory_tbl, transactions_tbl = inv_utils.seed_db()
+
+Now, you can inspect the records in each table by printing them as formatted JSON:
+
+utils.print_html(json.dumps(inventory_tbl.all(), indent=2), title="Inventory Table")
+utils.print_html(json.dumps(transactions_tbl.all(), indent=2), title="Transactions Table")
